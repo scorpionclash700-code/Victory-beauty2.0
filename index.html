@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0">
+<title>Victory Beauty</title>
+
+<style>
+
+body{
+font-family:'Poppins', sans-serif;
+margin:0;
+background:linear-gradient(135deg,#ffd6e7,#ffc0cb);
+}
+
+/* CABEÇALHO */
+
+header{
+text-align:center;
+padding:30px 15px;
+background:linear-gradient(180deg,#ffd6e7,#ffc0cb);
+}
+
+header h1{
+font-family:'Playfair Display', serif;
+font-size:42px;
+color:#8a0075;
+margin:0;
+letter-spacing:1px;
+}
+
+.frase{
+font-size:17px;
+color:#555;
+margin-top:8px;
+font-weight:400;
+}
+
+/* PESQUISA */
+
+.pesquisa{
+display:flex;
+justify-content:center;
+padding:10px 15px;
+}
+
+.pesquisa input{
+width:100%;
+max-width:450px;
+padding:14px;
+border-radius:25px;
+border:none;
+font-size:16px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* CARROSSEL */
+
+.carrossel{
+overflow:hidden;
+margin:25px 10px;
+}
+
+.track{
+display:flex;
+gap:14px;
+width:max-content;
+animation:slide 35s linear infinite;
+}
+
+.track img{
+width:200px;
+height:130px;
+object-fit:cover;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.15);
+transition:transform .3s;
+}
+
+.track img:hover{
+transform:scale(1.05);
+}
+
+@keyframes slide{
+0%{
+transform:translateX(0);
+}
+100%{
+transform:translateX(-50%);
+}
+}
+
+.track{
+display:flex;
+gap:12px;
+animation:slide 25s linear infinite;
+}
+
+.track img{
+width:180px;
+height:120px;
+object-fit:cover;
+border-radius:10px;
+}
+
+@keyframes slide{
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+}
+
+button:focus,
+input:focus,
+.botaoFiltro:focus{
+
+outline:none;
+
+}
+
+@media (min-width:900px){
+
+#catalogo{
+grid-template-columns:repeat(4,1fr);
+max-width:1200px;
+}
+
+header h1{
+font-size:50px;
+}
+
+.frase{
+font-size:18px;
+}
+
+}
+
+*{
+-webkit-tap-highlight-color: transparent;
+}
+/* PRODUTOS */
+
+#catalogo{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:15px;
+padding:15px;
+max-width:1000px;
+margin:auto;
+}
+
+.produto{
+background:white;
+border-radius:15px;
+padding:10px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+cursor:pointer;
+transition:.25s;
+position:relative;
+}
+
+.produto:hover{
+transform:translateY(-5px);
+}
+
+.produto img{
+width:100%;
+height:130px;
+object-fit:cover;
+border-radius:8px;
+}
+
+.preco{
+font-size:18px;
+font-weight:bold;
+color:#b5179e;
+}
+
+/* MODAL */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.55);
+justify-content:center;
+align-items:center;
+padding:15px;
+box-sizing:border-box;
+}
+
+.modal-conteudo{
+position:relative;
+background:white;
+border-radius:15px;
+padding:20px;
+width:100%;
+max-width:340px;
+max-height:85vh;
+overflow-y:auto;
+animation:zoom .25s;
+
+}
+
+@keyframes zoom{
+from{transform:scale(.85)}
+to{transform:scale(1)}
+}
+
+.modal-conteudo img{
+
+width:100%;
+height:190px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:10px;
+
+}
+
+.modal-conteudo h3{
+margin-top:5px;
+}
+
+.modal-conteudo p{
+font-size:15px;
+line-height:1.5;
+color:#444;
+}
+
+.fechar{
+
+position:absolute;
+
+top:10px;
+right:15px;
+
+font-size:34px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+color:#555;
+
+}
+
+.fechar:hover{
+color:#ff4da6;
+}
+
+.selo{
+
+position:absolute;
+
+top:8px;
+left:8px;
+
+background:#ff4da6;
+
+color:white;
+
+font-size:12px;
+
+padding:4px 8px;
+
+border-radius:6px;
+
+font-weight:bold;
+
+}
+
+.produto.esgotado{
+opacity:0.6;
+}
+
+.seloEsgotado{
+
+position:absolute;
+top:8px;
+right:8px;
+
+background:#555;
+color:white;
+
+font-size:12px;
+padding:4px 8px;
+
+border-radius:6px;
+font-weight:bold;
+
+}
+/* BOTÃO FILTRO */
+
+.botaoFiltro{
+
+position:fixed;
+bottom:25px;
+right:20px;
+width:55px;
+height:55px;
+border-radius:50%;
+background:#ff4da6;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+color:white;
+border:none;
+box-shadow:0 6px 18px rgba(0,0,0,0.3);
+cursor:pointer;
+z-index:10;
+transition:0.2s;
+
+}
+botaoFiltro:active{
+
+transform:scale(0.9);
+}
+
+/* PAINEL FILTRO */
+
+.painelFiltro{
+
+position:fixed;
+top:0;
+right:-300px;
+width:260px;
+height:100%;
+background:white;
+padding:20px;
+box-shadow:-5px 0 20px rgba(0,0,0,0.2);
+transition:0.3s;
+z-index:20;
+overflow-y:auto;      /* permite rolar o filtro */
+overflow-x:hidden;
+
+}
+
+.topoFiltro{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.painelFiltro label{
+display:block;
+margin-top:15px;
+}
+
+.fundoFiltro{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.45);
+display:none;
+z-index:15;
+transition:0.3s;
+}
+
+</style>
+</head>
+
+<body>
+  <div id="fundoFiltro" class="fundoFiltro" onclick="fecharFiltro()"></div>
+
+<header>
+
+<h1>Victory Beauty</h1>
+
+<p class="frase">
+Descubra produtos profissionais para cuidar do seu cabelo e da sua pele.
+</p>
+
+</header>
+
+<div class="pesquisa">
+<input id="pesquisa" placeholder="Buscar por hidratação, frizz, crescimento...">
+</div>
+
+<div class="carrossel">
+<div class="track">
+
+<img src="head-e-shoulders-sh-cresc-forte-desde-ra-21624.png">
+<img src="D_Q_NP_779924-MLA74779475581_022024-O.webp">
+<img src="14730450.webp">
+<img src="3542922.webp">
+
+<img src="head-e-shoulders-sh-cresc-forte-desde-ra-21624.png">
+<img src="D_Q_NP_779924-MLA74779475581_022024-O.webp">
+<img src="14730450.webp">
+<img src="3542922.webp">
+
+</div>
+</div>
+
+<div id="catalogo"></div>
+
+<div class="botaoFiltro" onclick="abrirFiltro()">⚙</div>
+
+<div id="painelFiltro" class="painelFiltro">
+
+<div class="topoFiltro">
+<h3>Filtros</h3>
+<span onclick="fecharFiltro()">✖</span>
+</div>
+
+<h4>Necessidade do cabelo</h4>
+
+<label><input type="checkbox" value="hidratação" onchange="filtrar()"> Hidratação</label>
+<label><input type="checkbox" value="frizz" onchange="filtrar()"> Anti Frizz</label>
+<label><input type="checkbox" value="crescimento" onchange="filtrar()"> Crescimento</label>
+<label><input type="checkbox" value="reconstrução" onchange="filtrar()"> Reconstrução</label>
+<label><input type="checkbox" value="nutrição" onchange="filtrar()"> Nutrição</label>
+<label><input type="checkbox" value="queda" onchange="filtrar()"> Controle de queda</label>
+<label><input type="checkbox" value="oleosidade" onchange="filtrar()"> Controle de oleosidade</label>
+
+<h4>Tipo de cabelo</h4>
+
+<label><input type="checkbox" value="cacheado" onchange="filtrar()"> Cacheado</label>
+<label><input type="checkbox" value="liso" onchange="filtrar()"> Liso</label>
+<label><input type="checkbox" value="ondulado" onchange="filtrar()"> Ondulado</label>
+<label><input type="checkbox" value="crespo" onchange="filtrar()"> Crespo</label>
+<label><input type="checkbox" value="quebradiço" onchange="filtrar()"> Quebradiço</label>
+
+<h4>Tipo de produto</h4>
+
+<label><input type="checkbox" value="shampoo" onchange="filtrar()"> Shampoo</label>
+<label><input type="checkbox" value="condicionador" onchange="filtrar()"> Condicionador</label>
+<label><input type="checkbox" value="mascara" onchange="filtrar()"> Máscara capilar</label>
+<label><input type="checkbox" value="oleo" onchange="filtrar()"> Óleo capilar</label>
+<label><input type="checkbox" value="leavein" onchange="filtrar()"> Leave-in</label>
+
+</div>
+
+<div id="modal" class="modal">
+
+<div class="modal-conteudo">
+
+<span class="fechar" onclick="fecharModal()">×</span>
+
+<img id="modalImg">
+
+<h3 id="modalNome"></h3>
+
+<p id="modalDesc"></p>
+
+<p id="modalPreco"></p>
+
+</div>
+
+</div>
+
+<script>
+
+const produtos=[
+
+{
+nome:"Eudora Siàge Resgate Imediato",
+preco:"R$79,90",
+maisVendido:true,
+tags:["reconstrução","nutrição","hidratação","quebradiço","máscara capilar"],
+descricao:"Tratamento intensivo indicado para cabelos danificados, porosos e quebradiços. A tecnologia de reconstrução da linha ajuda a restaurar a fibra capilar, devolvendo força, brilho e maciez aos fios enquanto reduz significativamente a quebra.",
+imagem:"IMG-20260311-WA0106.jpg"
+},
+
+{
+nome:"Shampoo TRESsemmé Hidratação Profunda",
+preco:"R$42,90",
+tags:["hidratação","shampoo","liso","ondulado","cacheado"],
+descricao:"Shampoo nutritivo que limpa suavemente enquanto hidrata profundamente os fios secos. Ajuda a restaurar a maciez natural do cabelo e proporciona brilho saudável.",
+imagem:"111402708.png"
+},
+
+{
+nome:"Condicionador seda Cachos Definidos",
+preco:"R$39,90",
+tags:["hidratação","nutrição","cacheado","condicionador"],
+descricao:"Condicionador desenvolvido para cabelos cacheados que ajuda a manter a hidratação e melhorar a definição dos cachos, deixando os fios mais macios e controlados.",
+imagem:"59834_condicionador-seda-cachos-definidos-325ml-p7891150037465_l1_637721391764924210.webp"
+},
+
+{
+nome:"siàge Máscara Anti Frizz",
+preco:"R$59,90",
+maisVendido:true,
+tags:["antifrizz","nutrição","máscara capilar","liso","ondulado","cacheado"],
+descricao:"Máscara capilar de tratamento profundo que ajuda a controlar o frizz e alinhar a fibra capilar, proporcionando cabelos mais macios e disciplinados.",
+imagem:"64dceb564d5a925e607806ed_800x653.jpg"
+},
+
+{
+nome:"head & shoulders Shampoo Crescimento Forte",
+preco:"R$49,90",
+tags:["crescimento","controle de queda e oleosidade","shampoo","liso","ondulado","cacheado"],
+descricao:"Shampoo fortalecedor desenvolvido para estimular o crescimento saudável dos fios enquanto ajuda a controlar a oleosidade do couro cabeludo.",
+imagem:"head-e-shoulders-sh-cresc-forte-desde-ra-21624.png"
+},
+
+{
+nome:"Shampoo Dove Hidratação Intensa",
+preco:"R$24,90",
+tags:["hidratação","shampoo","liso","ondulado","cacheado"],
+descricao:"Shampoo hidratante que limpa suavemente enquanto ajuda a restaurar a maciez e o brilho dos fios ressecados.",
+imagem:"D_Q_NP_779924-MLA74779475581_022024-O.webp"
+},
+
+{
+nome:"Máscara Pantene Hidratação",
+preco:"R$32,90",
+esgotado:true,
+tags:["hidratação","nutrição","máscara capilar","liso","ondulado","cacheado"],
+descricao:"Máscara capilar nutritiva que hidrata profundamente e ajuda a restaurar a maciez e o brilho dos fios.",
+imagem:"14730450.webp"
+},
+
+{
+nome:"Óleo Capilar Elseve Extraordinário",
+preco:"R$39,90",
+maisVendido:true,
+tags:["antifrizz","nutrição","óleo capilar","liso","ondulado","cacheado"],
+descricao:"Óleo capilar nutritivo que controla o frizz, proporciona brilho intenso e protege os fios contra ressecamento.",
+imagem:"3542922.webp"
+},
+
+{
+nome:"Shampoo Tio Nacho Crescimento",
+preco:"R$34,90",
+tags:["crescimento","controle de queda e oleosidade","shampoo"],
+descricao:"Shampoo fortalecedor que auxilia no crescimento saudável dos fios e ajuda a reduzir a queda capilar.",
+imagem:"tio-nacho-ginseng-shampoo--1-.jpg"
+},
+
+{
+nome:"Máscara L'Oréal Reparação Total",
+preco:"R$45,90",
+esgotado:true,
+tags:["reconstrução","nutrição","máscara capilar","quebradiço"],
+descricao:"Máscara de reconstrução profunda desenvolvida para restaurar cabelos danificados e fragilizados.",
+imagem:"3540494.webp"
+},
+
+{
+nome:"Condicionador Pantene Nutrição",
+preco:"R$21,90",
+tags:["nutrição","hidratação","condicionador","liso","ondulado","cacheado"],
+descricao:"Condicionador nutritivo que ajuda a restaurar a maciez e o brilho natural dos fios.",
+imagem:"3539286.webp"
+},
+
+{
+nome:"Shampoo Clear Detox Controle de Oleosidade",
+preco:"R$29,90",
+maisVendido:true,
+tags:["controle de queda e oleosidade","shampoo","liso","ondulado"],
+descricao:"Shampoo desenvolvido para controlar a oleosidade do couro cabeludo e manter os fios limpos por mais tempo.",
+imagem:"41923.jpg"
+},
+
+{
+nome:"Máscara Skala Babosa",
+preco:"R$12,90",
+tags:["hidratação","nutrição","máscara capilar","cacheado","crespo"],
+descricao:"Máscara capilar enriquecida com babosa que proporciona hidratação intensa e ajuda a fortalecer os fios.",
+imagem:"3782449.webp"
+},
+
+{
+nome:"Óleo Capilar Moroccanoil Treatment",
+preco:"R$189,90",
+esgotado:true,
+tags:["nutrição","antifrizz","óleo capilar","liso","ondulado","cacheado"],
+descricao:"Óleo capilar premium que nutre profundamente os fios, controla o frizz e proporciona brilho intenso.",
+imagem:"10611005.webp"
+},
+
+{
+nome:"Condicionador Elseve Reparação Total 5",
+preco:"R$28,90",
+tags:["reconstrução","nutrição","condicionador","quebradiço"],
+descricao:"Condicionador desenvolvido para cabelos danificados que ajuda a reconstruir a fibra capilar.",
+imagem:"61fiaAsMkVL.jpg"
+},
+
+{
+nome:"Shampoo Skala Babosa",
+preco:"R$9,90",
+tags:["hidratação","shampoo","cacheado","crespo"],
+descricao:"Shampoo hidratante com extrato de babosa que limpa suavemente e ajuda a manter a hidratação dos fios.",
+imagem:"256682-1.jpg"
+},
+
+{
+nome:"Máscara Crescimento Capilar Bomba",
+preco:"R$35,90",
+tags:["crescimento","nutrição","máscara capilar"],
+descricao:"Máscara capilar desenvolvida para fortalecer os fios e estimular o crescimento saudável do cabelo.",
+imagem:"mascara_hidratante_crescimento_capilar_s_o_s_bomba_original_500g_7331_1_5a54e824b46228754d4c33a676539fd4.png"
+},
+
+{
+nome:"Óleo Capilar Argan Premium",
+preco:"R$49,90",
+tags:["nutrição","antifrizz","óleo capilar"],
+descricao:"Óleo capilar enriquecido com óleo de argan que nutre profundamente os fios e ajuda a controlar o frizz.",
+imagem:"1--leo-de-argan-60ml-2-10zdloz430.png"
+}
+
+]
+
+const catalogo=document.getElementById("catalogo")
+
+function mostrar(lista){
+
+catalogo.innerHTML=""
+
+lista.forEach(p=>{
+
+catalogo.innerHTML+=`
+
+<div class="produto ${p.esgotado ? 'esgotado' : ''}" onclick='abrirProduto(${JSON.stringify(p)})'>
+
+${p.maisVendido ? '<div class="selo">Mais vendido</div>' : ''}
+${p.esgotado ? '<div class="seloEsgotado">Esgotado</div>' : ''}
+
+<img src="${p.imagem}">
+
+<h3>${p.nome}</h3>
+
+<p class="preco">${p.preco}</p>
+
+</div>
+
+`
+
+})
+
+}
+
+const input=document.getElementById("pesquisa")
+
+input.addEventListener("input",()=>{
+
+let texto=input.value.toLowerCase()
+
+if(texto===""){
+mostrar(produtos)
+return
+}
+
+let filtrados=produtos.filter(p=>
+
+p.nome.toLowerCase().includes(texto) ||
+p.tags.some(tag=>tag.includes(texto))
+
+)
+
+mostrar(filtrados)
+
+})
+
+function abrirFiltro(){
+
+const painel = document.getElementById("painelFiltro")
+const fundo = document.getElementById("fundoFiltro")
+if(painel.style.right === "0px"){
+painel.style.right = "-300px"
+fundo.style.display="none"
+document.body.style.overflow="auto"
+}else{
+painel.style.right = "0"
+fundo.style.display="block"
+document.body.style.overflow="hidden"
+}
+
+}
+
+function fecharFiltro(){
+document.getElementById("painelFiltro").style.right="-300px"
+document.getElementById("fundoFiltro").style.display="none"
+document.body.style.overflow="auto"
+
+}
+
+function filtrar(){
+
+let checks=document.querySelectorAll("#painelFiltro input:checked")
+
+let valores=[...checks].map(c=>c.value)
+
+if(valores.length===0){
+mostrar(produtos)
+return
+}
+
+let filtrados=produtos.filter(p=>
+valores.some(v=>p.tags.includes(v))
+)
+
+mostrar(filtrados)
+
+}
+
+function abrirProduto(p){
+
+document.getElementById("modal").style.display="flex"
+
+modalImg.src=p.imagem
+modalNome.innerText=p.nome
+modalDesc.innerText=p.descricao
+modalPreco.innerText=p.preco
+
+}
+
+function fecharModal(){
+document.getElementById("modal").style.display="none"
+}
+
+mostrar(produtos)
+
+</script>
+
+</body>
+</html>
